@@ -1,0 +1,23 @@
+Tehran Mashhad
+Tehran Semnan 220
+Tehran Qom 140
+Tehran Isfahan 450
+Semnan Shahroud 160
+Semnan Damghan 115
+Shahroud Mashhad 590
+Damghan Mashhad 540
+Qom Isfahan 300
+Qom Arak 180
+Isfahan Shiraz 490
+Arak Khorramabad 200
+SLD
+Tehran Mashhad 900
+Semnan Mashhad 710
+Qom Mashhad 830
+Isfahan Mashhad 780
+Shahroud Mashhad 590
+Damghan Mashhad 540
+Arak Mashhad 680
+Khorramabad Mashhad 790
+Shiraz Mashhad 970
+Mashhad Mashhad 0

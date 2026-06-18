@@ -1,0 +1,11 @@
+A D
+A B 1
+A C 4
+B D 5
+C D 2
+B C 1
+SLD
+A D 6
+B D 5
+C D 2
+D D 0

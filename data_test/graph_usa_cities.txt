@@ -1,0 +1,23 @@
+NewYork LosAngeles
+NewYork Philadelphia 95
+NewYork Washington 230
+Philadelphia Pittsburgh 305
+Washington Pittsburgh 245
+Pittsburgh Chicago 460
+Chicago Denver 1000
+Denver LosAngeles 1020
+Chicago Dallas 920
+Dallas LosAngeles 1240
+NewYork Chicago 790
+Washington Atlanta 640
+Atlanta Dallas 780
+SLD
+NewYork LosAngeles 2450
+Philadelphia LosAngeles 2340
+Washington LosAngeles 2280
+Pittsburgh LosAngeles 2000
+Chicago LosAngeles 1750
+Denver LosAngeles 1020
+Dallas LosAngeles 1240
+Atlanta LosAngeles 1950
+LosAngeles LosAngeles 0
