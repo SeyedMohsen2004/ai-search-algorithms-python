@@ -17,6 +17,37 @@ Informed search:
 6. Greedy Best-First Search
 7. A* Search
 
+## Algorithm Comparison
+
+| Algorithm | Priority / Strategy | Uses edge cost? | Uses heuristic? | Typical guarantee / note |
+| --- | --- | --- | --- | --- |
+| BFS | FIFO frontier, level by level | Not for priority | No | Finds a path with the fewest edges |
+| DFS | LIFO frontier, depth first | Not for priority | No | Finds a reachable path, but not necessarily an optimal one |
+| UCS | Lowest `g(n)` | Yes | No | Finds a lowest-cost path when step costs are non-negative |
+| DLS | DFS up to a fixed depth | Not for priority | No | Success depends on the chosen depth limit |
+| IDDFS | Repeated DLS with increasing limits | Not for priority | No | Finds shallow solutions by increasing the depth limit |
+| Greedy Best-First | Lowest `h(n)` | No | Yes | Often goal-directed, but not generally optimal |
+| A* | Lowest `g(n) + h(n)` | Yes | Yes | Finds a lowest-cost path under the usual cost and heuristic assumptions |
+
+On `graph_simple1.txt`, the algorithms illustrate why the search strategy matters:
+
+| Algorithm | Path | Cost |
+| --- | --- | ---: |
+| BFS | A -> C | 10 |
+| Greedy Best-First | A -> C | 10 |
+| UCS | A -> B -> C | 7 |
+| A* | A -> B -> C | 7 |
+
+## Correctness Notes
+
+- BFS minimizes the number of edges, not weighted path cost.
+- DFS does not guarantee an optimal path.
+- UCS has its normal lowest-cost guarantee when step costs are non-negative.
+- DLS depends on the selected depth limit; IDDFS repeatedly increases that limit.
+- Greedy Best-First Search follows `h(n)` and is not generally optimal.
+- A* follows `g(n) + h(n)`. Its weighted-cost guarantee depends on the usual non-negative-cost and admissible-heuristic assumptions.
+- When A* discovers a cheaper `g(n)` for an expanded state, it reopens that state. The automated regression suite covers an admissible but inconsistent heuristic case.
+
 ## How To Run
 
 Run from the project root:
@@ -29,8 +60,8 @@ You can also run non-interactively:
 
 ```bash
 python src/main.py data_test/graph_simple1.txt 1
-python src/main.py data_test/graph_simple2.txt 3
-python src/main.py data_test/graph_iran_cities.txt 7
+python src/main.py data_test/graph_simple1.txt 3
+python src/main.py data_test/graph_simple1.txt 7
 ```
 
 Override the start or goal state:
@@ -44,6 +75,13 @@ Set depth limits:
 ```bash
 python src/main.py data_test/graph_simple2.txt 4 --depth-limit 2
 python src/main.py data_test/graph_iran_cities.txt 5 --max-depth 6
+```
+
+Install the development dependency and run the automated tests:
+
+```bash
+python -m pip install -r requirements-dev.txt
+pytest -q
 ```
 
 ## Data File Format
