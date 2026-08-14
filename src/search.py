@@ -354,6 +354,11 @@ class Search:
         while frontier:
             _, _, node = heapq.heappop(frontier)
 
+            if mode == "astar" and node.path_cost > best_cost.get(
+                node.state, float("inf")
+            ):
+                print(f"Skipped {node.state}: a better frontier path already exists.")
+                continue
             if node.state in expanded:
                 print(f"Skipped {node.state}: already expanded.")
                 continue
@@ -380,13 +385,15 @@ class Search:
             generated_count += len(children)
 
             for child in children:
-                if child.state in expanded:
+                if mode != "astar" and child.state in expanded:
                     continue
 
                 # Greedy is ordered by h(n), but keeping the cheapest known g(n)
                 # prevents worse duplicate paths from crowding the frontier.
                 if child.path_cost < best_cost.get(child.state, float("inf")):
                     best_cost[child.state] = child.path_cost
+                    if mode == "astar":
+                        expanded.discard(child.state)
                     counter += 1
                     heapq.heappush(frontier, (priority_function(child), counter, child))
 
