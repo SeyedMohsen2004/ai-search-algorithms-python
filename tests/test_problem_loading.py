@@ -30,4 +30,3 @@ def test_load_graph_problem_applies_start_and_goal_overrides():
     assert problem.initial_state == "B"
     assert problem.goal_state == "A"
     assert problem.graph["A"]["C"] == 10
-

@@ -140,4 +140,3 @@ def test_start_equal_to_goal(algorithm):
 
     assert path_states(result) == ["A"]
     assert result.path_cost == 0
-

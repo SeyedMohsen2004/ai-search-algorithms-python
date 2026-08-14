@@ -19,4 +19,3 @@ def test_child_tracks_depth_cost_path_and_solution():
     assert grandchild.path_cost == 5
     assert [node.state for node in grandchild.path()] == ["A", "B", "C"]
     assert grandchild.solution() == ["B", "C"]
-

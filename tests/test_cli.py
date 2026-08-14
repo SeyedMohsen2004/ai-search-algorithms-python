@@ -22,4 +22,3 @@ def test_cli_astar_smoke():
     assert "Search successful" in completed.stdout
     assert "Path: A -> B -> C" in completed.stdout
     assert "Total cost: 7.0" in completed.stdout
-
